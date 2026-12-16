@@ -9,7 +9,6 @@ set -euo pipefail
 
 version="1.0.0"
 gum_version="2.0.1"
-darwin_release="nix-darwin-26.11"
 repo_url="https://github.com/ngscheurich/nix-config.git"
 repo_raw_url="https://raw.githubusercontent.com/ngscheurich/nix-config/main"
 config_dir="/etc/nix-darwin"
@@ -266,9 +265,10 @@ apply_config() {
   if [ -x "$rebuild" ]; then
     sudo "$rebuild" switch --flake "${config_dir}#${host}"
   else
-    # First run: darwin-rebuild isn't installed yet
+    # First run: darwin-rebuild isn't installed yet, so run the version of
+    # nix-darwin that the config's flake uses
     sudo "$(command -v nix)" --extra-experimental-features "nix-command flakes" \
-      run "github:nix-darwin/nix-darwin/${darwin_release}#darwin-rebuild" -- \
+      run --inputs-from "$config_dir" "nix-darwin#darwin-rebuild" -- \
       switch --flake "${config_dir}#${host}"
   fi
 }
