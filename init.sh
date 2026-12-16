@@ -104,7 +104,7 @@ create or download, and it will try to clean it up.
 EOF
 
   if [ -x "$gum" ]; then
-    title="$("$gum" style --bold "🎒 ngscheurich/nix-config")"
+    title="$("$gum" style --bold "❄️ ngscheurich/nix-config")"
     version_label="$("$gum" style --foreground 212 "v$version")"
 
     "$gum" style \
@@ -114,7 +114,7 @@ EOF
 
     "$gum" format <<<"$intro"
   else
-    echo "🎒 ngscheurich/nix-config v$version"
+    echo "❄️ ngscheurich/nix-config v$version"
     echo ""
     echo "$intro"
   fi
@@ -170,8 +170,6 @@ install_gum() {
 
   if command -v gum >/dev/null 2>&1; then
     gum="$(command -v gum)"
-  elif [ -x "${homebrew_bin}/gum" ]; then
-    gum="${homebrew_bin}/gum"
   else
     log info "🎀 Installing gum..."
     url="https://github.com/charmbracelet/gum/releases/download/v${gum_version}"
@@ -232,7 +230,7 @@ load_nix() {
 }
 
 install_nix() {
-  local icon="❄️"
+  local icon="❄️ "
   load_nix
   if command -v nix >/dev/null 2>&1; then
     log info "${icon} Nix detected" path "$(command -v nix)"

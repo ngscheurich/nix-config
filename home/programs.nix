@@ -43,4 +43,9 @@
       window-padding-y = 12;
     };
   };
+
+  programs.nh = {
+    enable = true;
+    darwinFlake = "/etc/nix-darwin";
+  };
 }

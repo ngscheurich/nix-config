@@ -4,7 +4,7 @@
     ./shell.nix
     ./starship.nix
     ./git.nix
-    ./apps.nix
+    ./programs.nix
   ];
 
   home.stateVersion = "26.11";
