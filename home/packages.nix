@@ -19,12 +19,10 @@
     exercism
     eza
     fd
-    fish
     fish-lsp
     flyctl
     fnlfmt
     frp
-    fzf
     gcc
     gh
     ghostscript
@@ -74,7 +72,6 @@
     websocat
     xmlstarlet
     zellij
-    zoxide
 
     # GUI
     appcleaner
