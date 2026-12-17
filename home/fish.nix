@@ -3,94 +3,12 @@
   programs.fish = {
     enable = true;
 
-    plugins = [
-      { name = "pisces"; inherit (pkgs.fishPlugins.pisces) src; }
-      { name = "bang-bang"; inherit (pkgs.fishPlugins.bang-bang) src; }
-    ];
-
-    shellInit = ''
-      # System-local environment
-      maybe_source "$HOME/.env.fish"
-
-      # Barista theme
-      maybe_source "$XDG_DATA_HOME/barista/shell.fish"
-    '';
-
-    interactiveShellInit = lib.mkMerge [
-      # Changing the key bindings resets every binding, so this has to run
-      # before the integrations (fzf is at 200) bind their keys
-      (lib.mkOrder 100 ''
-        set -g fish_key_bindings fish_hybrid_key_bindings
-
-        # Use blinky cursor
-        set -g fish_cursor_default block blink
-        set -g fish_cursor_insert line blink
-        set -g fish_cursor_replace_one underscore blink
-        set -g fish_cursor_visual block blink
-      '')
-
-      ''
-        # Needs a terminal, so it can't be a session variable
-        set -gx GPG_TTY (tty)
-
-        ~/.local/bin/mise activate fish | source
-      ''
-
-      # After fzf binds its keys
-      (lib.mkAfter ''
-        bind --erase --mode insert ctrl-t
-        bind --mode insert ctrl-f fzf-file-widget
-      '')
-    ];
-
-    shellAbbrs = {
-      cls = "clear";
-      cm = "chezmoi";
-      G = "lazygit";
-      g = "git";
-      gP = "git push";
-      ga = "git add";
-      gci = "git commit";
-      gcl = "git clone";
-      gco = "git checkout";
-      gsw = "git switch";
-      gd = "git diff";
-      gg = "git log --all --decorate --oneline --graph";
-      gl = "git log --oneline";
-      gp = "git pull";
-      gr = "git rebase";
-      gs = "git status";
-      l = "eza";
-      ls = "eza";
-      la = "eza --all --long";
-      ll = "eza --long";
-      lt = "eza --tree";
-      n = "nvim";
-      ns = "nvim -S";
-      serve = "python -m http.server";
-      sp = "spirit";
-      spa = "spirit agent";
-      spb = "spirit brief";
-      sps = "spirit server";
-      spw = "spirit workspace";
-      vimdiff = "nvim -d";
-      weather = "curl wttr.in";
-      zj = "zellij";
+    completions = {
+      grim = builtins.readFile ./fish/completions/grim.fish;
+      repeat = builtins.readFile ./fish/completions/repeat.fish;
     };
 
     functions = {
-      fish_greeting = "";
-
-      maybe_source = {
-        description = "Source a file if it exists";
-        argumentNames = "filepath";
-        body = ''
-          if test -e "$filepath"
-            source "$filepath"
-          end
-        '';
-      };
-
       cm_sync = {
         description = "Sync an XDG_CONFIG_HOME directory with chezmoi";
         body = ''
@@ -121,6 +39,8 @@
         '';
       };
 
+      fish_greeting = "";
+
       # https://github.com/junegunn/fzf/wiki/Examples#processes
       fkill = {
         description = "Fuzzy-find and kill a process";
@@ -141,11 +61,23 @@
         '';
       };
 
+      maybe_source = {
+        description = "Source a file if it exists";
+        argumentNames = "filepath";
+        body = ''
+          if test -e "$filepath"
+            source "$filepath"
+          end
+        '';
+      };
+
       # Uses macOS `open`
       mdv = lib.mkIf pkgs.stdenv.isDarwin {
         description = "Preview Markdown file on mdview.io";
         body = ''open "https://mdview.io/#mvd=zip:"(zip -q -j - $argv[1] | base64)'';
       };
+
+      tailscale = lib.mkIf pkgs.stdenv.isDarwin "/Applications/Tailscale.app/Contents/MacOS/Tailscale $argv";
 
       zjp = {
         description = "Attach to or create a zellij session named after the current directory";
@@ -159,27 +91,86 @@
           end
         '';
       };
-
-      tailscale = lib.mkIf pkgs.stdenv.isDarwin "/Applications/Tailscale.app/Contents/MacOS/Tailscale $argv";
     };
 
-    completions = {
-      grim = builtins.readFile ./fish/completions/grim.fish;
-      repeat = builtins.readFile ./fish/completions/repeat.fish;
-    };
-  };
+    interactiveShellInit = lib.mkMerge [
+      # Changing the key bindings resets every binding, so this has to run
+      # before the integrations (fzf is at 200) bind their keys
+      (lib.mkOrder 100 ''
+        set -g fish_key_bindings fish_hybrid_key_bindings
 
-  # Longer functions stay as files
-  xdg.configFile = {
-    "fish/functions/commrev.fish".source = ./fish/functions/commrev.fish;
-    "fish/functions/locratio.fish".source = ./fish/functions/locratio.fish;
-    "fish/functions/repeat.fish".source = ./fish/functions/repeat.fish;
+        # Use blinky cursor
+        set -g fish_cursor_default block blink
+        set -g fish_cursor_insert line blink
+        set -g fish_cursor_replace_one underscore blink
+        set -g fish_cursor_visual block blink
+      '')
+
+      ''
+        # Needs a terminal, so it can't be a session variable
+        set -gx GPG_TTY (tty)
+
+        ~/.local/bin/mise activate fish | source
+      ''
+
+      # After fzf binds its keys
+      (lib.mkAfter ''
+        bind --erase --mode insert ctrl-t
+        bind --mode insert ctrl-f fzf-file-widget
+      '')
+    ];
+
+    plugins = [
+      { name = "bang-bang"; inherit (pkgs.fishPlugins.bang-bang) src; }
+      { name = "pisces"; inherit (pkgs.fishPlugins.pisces) src; }
+    ];
+
+    shellAbbrs = {
+      cls = "clear";
+      cm = "chezmoi";
+      g = "git";
+      G = "lazygit";
+      ga = "git add";
+      gci = "git commit";
+      gcl = "git clone";
+      gco = "git checkout";
+      gd = "git diff";
+      gg = "git log --all --decorate --oneline --graph";
+      gl = "git log --oneline";
+      gp = "git pull";
+      gP = "git push";
+      gr = "git rebase";
+      gs = "git status";
+      gsw = "git switch";
+      l = "eza";
+      la = "eza --all --long";
+      ll = "eza --long";
+      ls = "eza";
+      lt = "eza --tree";
+      n = "nvim";
+      ns = "nvim -S";
+      serve = "python -m http.server";
+      sp = "spirit";
+      spa = "spirit agent";
+      spb = "spirit brief";
+      sps = "spirit server";
+      spw = "spirit workspace";
+      vimdiff = "nvim -d";
+      weather = "curl wttr.in";
+      zj = "zellij";
+    };
+
+    shellInit = ''
+      # System-local environment
+      maybe_source "$HOME/.env.fish"
+
+      # Barista theme
+      maybe_source "$XDG_DATA_HOME/barista/shell.fish"
+    '';
   };
 
   programs.fzf = {
     enable = true;
-    # zsh gets ctrl-r from atuin
-    enableZshIntegration = false;
     defaultOptions = [
       "--prompt='❯ '"
       "--border=sharp"
@@ -187,7 +178,16 @@
       "--highlight-line"
       "--multi"
     ];
+    # zsh gets ctrl-r from atuin
+    enableZshIntegration = false;
   };
 
   programs.zoxide.enable = true;
+
+  # Longer functions stay as files
+  xdg.configFile = {
+    "fish/functions/commrev.fish".source = ./fish/functions/commrev.fish;
+    "fish/functions/locratio.fish".source = ./fish/functions/locratio.fish;
+    "fish/functions/repeat.fish".source = ./fish/functions/repeat.fish;
+  };
 }
