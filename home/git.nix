@@ -1,11 +1,22 @@
+{ config, ... }:
+let
+  email = "nick@scheurich.me";
+  signingKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBzHyqJW+HIsWjMesMW/i6QPHaaQ9UsUIoONMH9yqPjN";
+  allowedSigners = "${config.xdg.configHome}/git/allowed_signers";
+in
 {
+  # Lets git verify commits signed with this key (git log --show-signature)
+  xdg.configFile."git/allowed_signers".text = ''
+    ${email} namespaces="git" ${signingKey}
+  '';
+
   programs.git = {
     enable = true;
     lfs.enable = true;
 
     signing = {
       format = "ssh";
-      key = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBzHyqJW+HIsWjMesMW/i6QPHaaQ9UsUIoONMH9yqPjN";
+      key = signingKey;
       signByDefault = true;
     };
 
@@ -94,7 +105,7 @@
     settings = {
       user = {
         name = "N. G. Scheurich";
-        email = "nick@scheurich.me";
+        inherit email;
       };
       alias = {
         am = "commit --amend --message";
@@ -125,7 +136,7 @@
         prune = true;
         prunetags = true;
       };
-      gpg.ssh.allowedSignersFile = "~/.config/git/allowed_signers";
+      gpg.ssh.allowedSignersFile = allowedSigners;
       help.autocorrect = "prompt";
       merge = {
         conflictstyle = "zdiff3";
