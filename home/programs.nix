@@ -137,6 +137,24 @@
     '';
   };
 
+  # Merged into Zed's own settings.json and keymap.json on each switch, so Zed
+  # can still save changes; settings set here win on the next switch
+  programs.zed-editor = {
+    enable = true;
+
+    userSettings = {
+      buffer_font_size = 13;
+      git.inline_blame = {
+        enabled = false;
+        show_commit_summary = true;
+      };
+      ui_font_size = 15;
+      vim_mode = true;
+    };
+
+    userKeymaps = [];
+  };
+
   programs.zellij = {
     enable = true;
     # Kept as KDL rather than rewritten in Nix

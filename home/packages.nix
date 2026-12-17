@@ -119,7 +119,6 @@
       livebook
       obsidian
       postman
-      zed-editor
     ])
 
     (lib.mkIf pkgs.stdenv.isDarwin (with pkgs; [
