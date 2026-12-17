@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ lib, pkgs, ... }:
 {
   programs.bat = {
     enable = true;
@@ -30,7 +30,9 @@
 
   programs.ghostty = {
     enable = true;
-    package = pkgs.ghostty-bin;
+    # ghostty-bin is the prebuilt macOS app; nixpkgs only builds ghostty from
+    # source on Linux
+    package = if pkgs.stdenv.isDarwin then pkgs.ghostty-bin else pkgs.ghostty;
     settings = {
       adjust-cell-height = "20%";
       config-file = "?~/.local/share/barista/ghostty";
@@ -38,7 +40,7 @@
       font-size = 12;
       font-synthetic-style = "no-bold,no-italic";
       keybind = "global:opt+backquote=toggle_quick_terminal";
-      macos-option-as-alt = true;
+      macos-option-as-alt = lib.mkIf pkgs.stdenv.isDarwin true;
       window-padding-x = 12;
       window-padding-y = 12;
     };
@@ -46,7 +48,7 @@
 
   programs.nh = {
     enable = true;
-    darwinFlake = "/etc/nix-darwin";
+    darwinFlake = lib.mkIf pkgs.stdenv.isDarwin "/etc/nix-darwin";
   };
 
   programs.zsh = {

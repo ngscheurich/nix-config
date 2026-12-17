@@ -141,7 +141,8 @@
         '';
       };
 
-      mdv = {
+      # Uses macOS `open`
+      mdv = lib.mkIf pkgs.stdenv.isDarwin {
         description = "Preview Markdown file on mdview.io";
         body = ''open "https://mdview.io/#mvd=zip:"(zip -q -j - $argv[1] | base64)'';
       };
@@ -158,9 +159,8 @@
           end
         '';
       };
-    }
-    // lib.optionalAttrs pkgs.stdenv.isDarwin {
-      tailscale = "/Applications/Tailscale.app/Contents/MacOS/Tailscale $argv";
+
+      tailscale = lib.mkIf pkgs.stdenv.isDarwin "/Applications/Tailscale.app/Contents/MacOS/Tailscale $argv";
     };
 
     completions = {

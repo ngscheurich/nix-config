@@ -8,15 +8,15 @@ in
 
   home.sessionVariables = lib.mkMerge [
     {
-      BASH_SILENCE_DEPRECATION_WARNING = "1";
       BOB_CONFIG = "${config.xdg.configHome}/bob/config.toml";
-      BROWSER = "open";
       EDITOR = "nvim";
       ERL_AFLAGS = "-kernel shell_history enabled";
       KERL_CONFIGURE_OPTIONS = "--without-javac";
     }
 
     (lib.mkIf pkgs.stdenv.isDarwin {
+      BASH_SILENCE_DEPRECATION_WARNING = "1";
+      BROWSER = "open";
       DEVDIR = "${home}/Developer";
       PLAYDATE_SDK_PATH = "${home}/Developer/PlaydateSDK";
       SSH_AUTH_SOCK = "${home}/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock";
