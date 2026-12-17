@@ -4,7 +4,7 @@
 
   homebrew = {
     casks = ["microsoft-office"];
-    masApps = { "Transporter" = 1450874784; };
+    # masApps = { "Transporter" = 1450874784; };
   };
 
   home-manager.users.nscheurich = { pkgs, ... }: {
