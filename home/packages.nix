@@ -47,7 +47,6 @@
     mermaid-cli
     nmap
     pgformatter
-    pkgconf
     pngpaste
     podman
     pre-commit
