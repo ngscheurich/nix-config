@@ -8,6 +8,14 @@
       { name = "bang-bang"; inherit (pkgs.fishPlugins.bang-bang) src; }
     ];
 
+    shellInit = ''
+      # System-local environment
+      maybe_source "$HOME/.env.fish"
+
+      # Barista theme
+      maybe_source "$XDG_DATA_HOME/barista/shell.fish"
+    '';
+
     interactiveShellInit = lib.mkMerge [
       # Changing the key bindings resets every binding, so this has to run
       # before the integrations (fzf is at 200) bind their keys
@@ -22,6 +30,9 @@
       '')
 
       ''
+        # Needs a terminal, so it can't be a session variable
+        set -gx GPG_TTY (tty)
+
         ~/.local/bin/mise activate fish | source
       ''
 

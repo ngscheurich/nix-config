@@ -55,6 +55,10 @@
     autosuggestion.enable = true;
     syntaxHighlighting.enable = true;
     defaultKeymap = "viins";
+    # Needs a terminal, so it can't be a session variable
+    initContent = ''
+      export GPG_TTY=$TTY
+    '';
     zsh-abbr = {
       enable = true;
       abbreviations = { };

@@ -2,6 +2,10 @@
   homebrew = {
     enable = true;
     enableZshIntegration = true;
+    enableFishIntegration = true;
+
+    # Sets HOMEBREW_NO_AUTO_UPDATE
+    global.autoUpdate = false;
 
     casks = [
       "cleanshot"

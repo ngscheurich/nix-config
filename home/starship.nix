@@ -3,6 +3,9 @@
   programs.starship = {
     enable = true;
     settings = {
+      # This is an explicit allowlist, not "$all". Modules absent from this
+      # list never execute at all, so their file reads never happen either.
+      # Adding a module here is a security decision, not just a cosmetic one.
       format = lib.concatStrings [
         "$username"
         "$hostname"
@@ -19,6 +22,21 @@
         "$netns"
         "$character"
       ];
+      # Unix directory names may contain raw control characters, and git checks
+      # such names out faithfully, so `cd` into a cloned repo can feed escape
+      # sequences straight to the terminal. This range is exactly the Unicode
+      # Control (Cc) category: C0, DEL, and the C1 range that doubles as an
+      # 8-bit CSI/OSC introducer.
+      #
+      # Written as hex rather than \p{Cc} on purpose. Starship builds the regex
+      # crate with default-features = false and without `unicode-gencat`, so
+      # the general-category tables are absent and \p{Cc} fails at runtime with
+      # "Unicode property not found". [[:cntrl:]] does compile, but is
+      # ASCII-only and would miss the C1 range. Hex escapes need no Unicode
+      # tables.
+      #
+      # This protects $path. Do not set `repo_root_style` or
+      # `fish_style_pwd_dir_length` without revisiting it.
       directory.substitutions = [
         {
           from = ''[\x00-\x1f\x7f-\x9f]'';
@@ -26,6 +44,8 @@
           regex = true;
         }
       ];
+      # Apart from hostname, none of the modules below are in the format, so
+      # none of them run. They are staged for a format that includes them.
       docker_context = {
         format = "[$symbol$context]($style)";
         symbol = " ";

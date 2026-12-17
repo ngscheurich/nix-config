@@ -1,7 +1,7 @@
 {
   imports = [
     ./packages.nix
-    ./shell.nix
+    ./environment.nix
     ./fish.nix
     ./starship.nix
     ./git.nix
