@@ -1,0 +1,6 @@
+{{ if ne .chezmoi.os "darwin" }}
+.chezmoiscripts/darwin/**
+.config/karabiner
+{{ end }}
+
+.config/zsh/.zcompdump

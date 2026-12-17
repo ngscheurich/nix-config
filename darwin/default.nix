@@ -6,8 +6,6 @@
   ];
 
   system.stateVersion = 7;
-  system.primaryUser = "nscheurich";
-  users.users.nscheurich.home = "/Users/nscheurich";
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
   nixpkgs.config.allowUnfree = true;

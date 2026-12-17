@@ -1,4 +1,7 @@
 {
+  system.primaryUser = "nscheurich";
+  users.users.nscheurich.home = "/Users/nscheurich";
+
   networking.hostName = "joulie";
   nixpkgs.hostPlatform = "aarch64-darwin";
 
