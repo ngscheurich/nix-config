@@ -84,10 +84,8 @@
     appcleaner
     beeper
     blender
-    daisydisk
     firefox
     homerow
-    istat-menus
     keycastr
     linearmouse
     livebook

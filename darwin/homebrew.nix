@@ -5,6 +5,7 @@
 
     casks = [
       "cleanshot"
+      "daisydisk"
       "fantastical"
       "figma"
       "gpg-suite-no-mail"
