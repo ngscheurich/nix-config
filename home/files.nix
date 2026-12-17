@@ -17,6 +17,10 @@ in
     };
   };
 
+  # Not named AGENTS.md in the repo, so agents working on this repo don't
+  # load it as instructions
+  home.file."AGENTS.md".source = ./config/global-agents.md;
+
   # Config files for tools without a Home Manager module
   xdg.configFile = {
     "barista/config.toml".source = toml.generate "barista-config.toml" {

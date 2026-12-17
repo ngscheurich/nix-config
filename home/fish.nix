@@ -4,8 +4,8 @@
     enable = true;
 
     completions = {
-      grim = builtins.readFile ./fish/completions/grim.fish;
-      repeat = builtins.readFile ./fish/completions/repeat.fish;
+      grim = builtins.readFile ./config/fish/completions/grim.fish;
+      repeat = builtins.readFile ./config/fish/completions/repeat.fish;
     };
 
     functions = {
@@ -186,8 +186,8 @@
 
   # Longer functions stay as files
   xdg.configFile = {
-    "fish/functions/commrev.fish".source = ./fish/functions/commrev.fish;
-    "fish/functions/locratio.fish".source = ./fish/functions/locratio.fish;
-    "fish/functions/repeat.fish".source = ./fish/functions/repeat.fish;
+    "fish/functions/commrev.fish".source = ./config/fish/functions/commrev.fish;
+    "fish/functions/locratio.fish".source = ./config/fish/functions/locratio.fish;
+    "fish/functions/repeat.fish".source = ./config/fish/functions/repeat.fish;
   };
 }

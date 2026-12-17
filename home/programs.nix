@@ -88,6 +88,61 @@
     settings.keymap.toggle-collection = "ctrl+b";
   };
 
+  programs.vim = {
+    enable = true;
+    # The module always appends vim-sensible to this list, and lists merge, so
+    # a plain `[ ]` would still load it. mkForce replaces the list instead.
+    # vim-sensible changes defaults (incsearch, wildmenu, and others) that
+    # this config doesn't ask for.
+    plugins = lib.mkForce [ ];
+    settings = {
+      expandtab = true;
+      hidden = true;
+      ignorecase = true;
+      modeline = true;
+      number = true;
+      shiftwidth = 2;
+      smartcase = true;
+      tabstop = 2;
+      undofile = true;
+    };
+    extraConfig = ''
+      syntax enable
+      colorscheme habamax
+
+      let g:loaded_netrwPlugin      = 0
+      let g:loaded_python_provider  = 0
+      let g:loaded_python3_provider = 0
+      let g:loaded_ruby_provider    = 0
+      let g:loaded_node_provider    = 0
+      let g:loaded_perl_provider    = 0
+
+      set cursorline
+      set fillchars+=vert:│
+      set foldlevel=99
+      set foldmethod=indent
+      set grepprg=rg\ --vimgrep
+      set laststatus=2
+      set noshowmode
+      set noswapfile
+      set scrolloff=10
+      set shortmess+=c
+      set signcolumn=yes
+      set smartindent
+      set softtabstop=2
+      set splitbelow
+      set splitright
+      set termguicolors
+      set updatetime=1000
+    '';
+  };
+
+  programs.zellij = {
+    enable = true;
+    # Kept as KDL rather than rewritten in Nix
+    extraConfig = builtins.readFile ./config/zellij.kdl;
+  };
+
   programs.zsh = {
     enable = true;
     autocd = true;

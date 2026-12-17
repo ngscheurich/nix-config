@@ -109,7 +109,6 @@
       superfile
       tlrc
       w3m
-      zellij
 
       # System
       bottom
