@@ -2,84 +2,94 @@
 {
   home.packages = lib.mkMerge [
     (with pkgs; [
-      # CLI
+      # Cloud
       awscli2
-      bash-language-server
-      bashInteractive
-      bob-nvim
-      bottom
+      flyctl
+
+      # Containers and VMs
       colima
-      curl
       docker-buildx
       docker-client
       docker-compose
       docker-credential-helpers
-      dust
-      eslint_d
+      podman
+      qemu
+
+      # Development tools
       exercism
-      eza
-      fd
-      fish-lsp
-      flyctl
-      fnlfmt
-      frp
       gcc
-      gh
+      gomplate
+      just
+      tokei
+      usage
+      uv
+      watchexec
+
+      # Documents and media
       ghostscript
       glow
-      gnupg
-      gomplate
-      gopls
-      gpg-tui
-      gum
-      htop
-      httpie
-      hunk
       imagemagick
-      jq
-      just
-      just-lsp
-      lazygit
-      lua-language-server
-      luajit
       mermaid-cli
-      mitmproxy
-      ngrok
-      nmap
-      pgformatter
-      podman
-      pre-commit
-      prettier
-      pyright
-      qemu
+      typst
+
+      # Editor
+      bob-nvim
+      tree-sitter
+
+      # Encryption
+      gnupg
+      gpg-tui
+
+      # Files and text
+      dust
+      eza
+      fd
+      jq
       ripgrep
       sd
+      tree
+      xmlstarlet
+
+      # Formatters and linters
+      eslint_d
+      fnlfmt
+      pgformatter
+      prettier
       shellcheck
       shfmt
       sleek
-      soft-serve
-      speedtest-go
       sqlfluff
       stylelint
       stylua
-      superfile
-      tio
-      tlrc
-      tokei
       tombi
-      tree
-      tree-sitter
-      typescript-language-server
-      typst
-      usage
-      uv
       vale
+
+      # Git
+      gh
+      hunk
+      lazygit
+      pre-commit
+      soft-serve
+
+      # Language servers
+      bash-language-server
+      fish-lsp
+      gopls
+      just-lsp
+      lua-language-server
+      pyright
+      typescript-language-server
       vscode-json-languageserver
-      w3m
-      watchexec
+
+      # Networking
+      curl
+      frp
+      httpie
+      mitmproxy
+      ngrok
+      nmap
+      speedtest-go
       websocat
-      xmlstarlet
-      zellij
 
       # Runtimes
       beam29Packages.elixir_1_20
@@ -89,9 +99,23 @@
       deno
       gleam
       go
+      luajit
       nodejs_26
       python3
       rustc
+
+      # Shell and terminal
+      bashInteractive
+      gum
+      superfile
+      tlrc
+      w3m
+      zellij
+
+      # System
+      bottom
+      htop
+      tio
 
       # GUI
       livebook
