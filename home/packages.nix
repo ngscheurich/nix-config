@@ -33,7 +33,9 @@
       typst
 
       # Editor
-      bob-nvim
+      # nixpkgs builds bob's completions by running bob, which fails in the
+      # build and leaves its error in the fish completion file. Skip them.
+      (bob-nvim.overrideAttrs { postInstall = ""; })
       tree-sitter
 
       # Encryption
