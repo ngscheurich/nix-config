@@ -21,4 +21,7 @@
 
   home-manager.useGlobalPkgs = true;
   home-manager.useUserPackages = true;
+  # Rename files in the way of Home Manager to <name>.backup rather than
+  # failing the switch. Stops if that backup already exists.
+  home-manager.backupFileExtension = "backup";
 }
