@@ -45,6 +45,8 @@
     luajit
     mas
     mermaid-cli
+    mitmproxy
+    ngrok
     nmap
     pgformatter
     pngpaste
@@ -75,17 +77,15 @@
     zoxide
 
     # GUI
-    # appcleaner
-    # homerow
-    # keycastr
-    # linearmouse
-    # livebook
-    # mitmproxy
-    # ngrok
-    # obsidian
-    # postman
-    # raycast
-    # utm
-    # zed-editor
+    appcleaner
+    homerow
+    keycastr
+    linearmouse
+    livebook
+    obsidian
+    postman
+    raycast
+    utm
+    zed-editor
   ];
 }

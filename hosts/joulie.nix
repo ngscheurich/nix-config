@@ -2,10 +2,10 @@
   networking.hostName = "joulie";
   nixpkgs.hostPlatform = "aarch64-darwin";
 
-  # homebrew = {
-  #   casks = ["microsoft-office"];
+  homebrew = {
+    casks = ["microsoft-office"];
   #   masApps = { "Transporter" = 1450874784; };
-  # };
+  };
 
   home-manager.users.nscheurich = { pkgs, ... }: {
     imports = [../home];
