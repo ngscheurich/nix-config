@@ -180,6 +180,8 @@
     ];
     # zsh gets ctrl-r from atuin
     enableZshIntegration = false;
+    # Atuin owns ctrl-r
+    historyWidget.command = "";
   };
 
   programs.zoxide.enable = true;
