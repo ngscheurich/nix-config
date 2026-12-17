@@ -1,4 +1,4 @@
-{ lib, pkgs, ... }:
+{ config, lib, pkgs, ... }:
 {
   programs.bat = {
     enable = true;
@@ -53,17 +53,54 @@
 
   programs.zsh = {
     enable = true;
+    # Already the default with xdg.enable and stateVersion 26.05 or later.
+    # ~/.zshenv sets ZDOTDIR to this.
+    dotDir = "${config.xdg.configHome}/zsh";
     autocd = true;
     autosuggestion.enable = true;
     syntaxHighlighting.enable = true;
     defaultKeymap = "viins";
-    # Needs a terminal, so it can't be a session variable
     initContent = ''
+      # Needs a terminal, so it can't be a session variable
       export GPG_TTY=$TTY
+
+      # System-local environment
+      if [ -e "$HOME/.env" ]; then source "$HOME/.env"; fi
+
+      eval "$(mise activate zsh)"
     '';
     zsh-abbr = {
       enable = true;
-      abbreviations = { };
+      abbreviations = {
+        cls = "clear";
+        cm = "chezmoi";
+        G = "lazygit";
+        g = "git";
+        gP = "git push";
+        ga = "git add";
+        gci = "git commit";
+        gcl = "git clone";
+        gco = "git checkout";
+        gsw = "git switch";
+        gd = "git diff";
+        gg = "git log --all --decorate --oneline --graph";
+        gl = "git log --oneline";
+        gp = "git pull";
+        gr = "git rebase";
+        gs = "git status";
+        l = "eza";
+        ls = "eza";
+        la = "eza --all --long";
+        ll = "eza --long";
+        lt = "eza --tree";
+        n = "nvim";
+        ns = "nvim -S";
+        serve = "python -m http.server";
+        vimdiff = "nvim -d";
+        weather = "curl wttr.in";
+        tx = "tmux";
+        ta = "tmux attach -t";
+      };
     };
   };
 
