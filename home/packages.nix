@@ -75,20 +75,20 @@
     zoxide
 
     # GUI
-    # appcleaner
-    # beeper
-    # blender
+    appcleaner
+    beeper
+    blender
     # firefox
-    # homerow
-    # keycastr
-    # linearmouse
-    # livebook
-    # mitmproxy
-    # ngrok
-    # obsidian
-    # postman
-    # raycast
-    # utm
-    # zed-editor
+    homerow
+    keycastr
+    linearmouse
+    livebook
+    mitmproxy
+    ngrok
+    obsidian
+    postman
+    raycast
+    utm
+    zed-editor
   ];
 }
