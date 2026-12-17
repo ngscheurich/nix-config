@@ -1,8 +1,31 @@
 { config, lib, pkgs, ... }:
 {
+  programs.atuin = {
+    enable = true;
+    enableZshIntegration = true;
+    flags = [ "--disable-up-arrow" ];
+    settings = {
+      ctrl_n_shortcuts = true;
+      enter_accept = true;
+      filter_mode_shell_up_key_binding = "directory";
+      inline_height = 14;
+      invert = false;
+      keymap_mode = "vim-insert";
+      show_help = false;
+      show_tabs = false;
+      style = "full";
+      sync_address = "https://atuin.bienjensu.net";
+    };
+  };
+
   programs.bat = {
     enable = true;
     config.theme = "base16";
+  };
+
+  programs.direnv = {
+    enable = true;
+    nix-direnv.enable = true;
   };
 
   programs.fastfetch = {
@@ -53,13 +76,12 @@
 
   programs.zsh = {
     enable = true;
+    autocd = true;
+    autosuggestion.enable = true;
+    defaultKeymap = "viins";
     # Already the default with xdg.enable and stateVersion 26.05 or later.
     # ~/.zshenv sets ZDOTDIR to this.
     dotDir = "${config.xdg.configHome}/zsh";
-    autocd = true;
-    autosuggestion.enable = true;
-    syntaxHighlighting.enable = true;
-    defaultKeymap = "viins";
     initContent = ''
       # Needs a terminal, so it can't be a session variable
       export GPG_TTY=$TTY
@@ -69,61 +91,39 @@
 
       eval "$(mise activate zsh)"
     '';
+    syntaxHighlighting.enable = true;
     zsh-abbr = {
       enable = true;
       abbreviations = {
         cls = "clear";
         cm = "chezmoi";
-        G = "lazygit";
         g = "git";
-        gP = "git push";
+        G = "lazygit";
         ga = "git add";
         gci = "git commit";
         gcl = "git clone";
         gco = "git checkout";
-        gsw = "git switch";
         gd = "git diff";
         gg = "git log --all --decorate --oneline --graph";
         gl = "git log --oneline";
         gp = "git pull";
+        gP = "git push";
         gr = "git rebase";
         gs = "git status";
+        gsw = "git switch";
         l = "eza";
-        ls = "eza";
         la = "eza --all --long";
         ll = "eza --long";
+        ls = "eza";
         lt = "eza --tree";
         n = "nvim";
         ns = "nvim -S";
         serve = "python -m http.server";
+        ta = "tmux attach -t";
+        tx = "tmux";
         vimdiff = "nvim -d";
         weather = "curl wttr.in";
-        tx = "tmux";
-        ta = "tmux attach -t";
       };
     };
-  };
-
-  programs.atuin = {
-    enable = true;
-    enableZshIntegration = true;
-    flags = [ "--disable-up-arrow" ];
-    settings = {
-      ctrl_n_shortcuts = true;
-      enter_accept = true;
-      filter_mode_shell_up_key_binding = "directory";
-      inline_height = 14;
-      invert = false;
-      keymap_mode = "vim-insert";
-      show_help = false;
-      show_tabs = false;
-      style = "full";
-      sync_address = "https://atuin.bienjensu.net";
-    };
-  };
-
-  programs.direnv = {
-    enable = true;
-    nix-direnv.enable = true;
   };
 }
