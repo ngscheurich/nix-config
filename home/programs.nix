@@ -178,7 +178,6 @@
       enable = true;
       abbreviations = {
         cls = "clear";
-        cm = "chezmoi";
         g = "git";
         G = "lazygit";
         ga = "git add";
