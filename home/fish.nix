@@ -109,8 +109,6 @@
       ''
         # Needs a terminal, so it can't be a session variable
         set -gx GPG_TTY (tty)
-
-        ~/.local/bin/mise activate fish | source
       ''
 
       # After fzf binds its keys

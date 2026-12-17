@@ -69,6 +69,10 @@
     };
   };
 
+  # Runtimes come from Nix (see packages.nix); mise stays for projects that
+  # pin their own versions
+  programs.mise.enable = true;
+
   programs.nh = {
     enable = true;
     darwinFlake = lib.mkIf pkgs.stdenv.isDarwin "/etc/nix-darwin";
@@ -88,8 +92,6 @@
 
       # System-local environment
       if [ -e "$HOME/.env" ]; then source "$HOME/.env"; fi
-
-      eval "$(mise activate zsh)"
     '';
     syntaxHighlighting.enable = true;
     zsh-abbr = {

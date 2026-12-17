@@ -40,6 +40,7 @@
       just
       just-lsp
       lazygit
+      lua-language-server
       luajit
       mermaid-cli
       mitmproxy
@@ -48,28 +49,49 @@
       pgformatter
       podman
       pre-commit
+      prettier
       pyright
       qemu
       ripgrep
       sd
+      shellcheck
+      shfmt
       sleek
       soft-serve
       speedtest-go
       sqlfluff
       stylelint
+      stylua
       superfile
       tio
       tlrc
       tokei
+      tombi
       tree
       tree-sitter
+      typescript-language-server
       typst
+      usage
+      uv
       vale
+      vscode-json-languageserver
       w3m
       watchexec
       websocat
       xmlstarlet
       zellij
+
+      # Runtimes
+      beam29Packages.elixir_1_20
+      beam29Packages.erlang
+      bun
+      cargo
+      deno
+      gleam
+      go
+      nodejs_26
+      python3
+      rustc
 
       # GUI
       livebook
