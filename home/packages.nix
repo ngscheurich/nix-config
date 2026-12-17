@@ -15,7 +15,6 @@
     docker-credential-helpers
     dockutil
     dust
-    e2fsprogs
     eslint_d
     exercism
     eza
@@ -43,10 +42,6 @@
     just
     just-lsp
     lazygit
-    libgccjit
-    libossp_uuid
-    libressl
-    llvm
     luajit
     mas
     mermaid-cli
