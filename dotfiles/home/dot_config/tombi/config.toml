@@ -1,5 +1,0 @@
-toml-version = "v1.0.0"
-
-[format]
-[format.rules]
-line-width = 80

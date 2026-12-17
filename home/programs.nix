@@ -69,6 +69,11 @@
     };
   };
 
+  programs.lazygit = {
+    enable = true;
+    settings.gui.theme.selectedLineBgColor = [ "black" ];
+  };
+
   # Runtimes come from Nix (see packages.nix); mise stays for projects that
   # pin their own versions
   programs.mise.enable = true;
@@ -76,6 +81,11 @@
   programs.nh = {
     enable = true;
     darwinFlake = lib.mkIf pkgs.stdenv.isDarwin "/etc/nix-darwin";
+  };
+
+  programs.posting = {
+    enable = true;
+    settings.keymap.toggle-collection = "ctrl+b";
   };
 
   programs.zsh = {

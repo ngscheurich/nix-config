@@ -2,6 +2,7 @@
   imports = [
     ./packages.nix
     ./environment.nix
+    ./files.nix
     ./fish.nix
     ./starship.nix
     ./git.nix

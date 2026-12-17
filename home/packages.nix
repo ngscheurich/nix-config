@@ -67,7 +67,6 @@
       # Git
       gh
       hunk
-      lazygit
       pre-commit
       soft-serve
 
