@@ -8,7 +8,6 @@ in
 
   home.sessionVariables = lib.mkMerge [
     {
-      BOB_CONFIG = "${config.xdg.configHome}/bob/config.toml";
       EDITOR = "nvim";
       ERL_AFLAGS = "-kernel shell_history enabled";
       KERL_CONFIGURE_OPTIONS = "--without-javac";
@@ -24,9 +23,12 @@ in
   ];
 
   # Prepended to PATH in this order
-  home.sessionPath = [
-    "${config.xdg.dataHome}/bob/nvim-bin"
-    "${home}/.local/bin"
-    "${home}/go/bin"
-  ];
+  home.sessionPath =
+    # bob's default folder for its nvim launcher on macOS. With an nvim-bin
+    # folder already on PATH, bob leaves shell config alone.
+    lib.optionals pkgs.stdenv.isDarwin [ "${home}/Library/Application Support/bob/nvim-bin" ]
+    ++ [
+      "${home}/.local/bin"
+      "${home}/go/bin"
+    ];
 }
