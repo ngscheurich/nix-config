@@ -4,7 +4,6 @@
     enable = true;
 
     completions = {
-      grim = builtins.readFile ./config/fish/completions/grim.fish;
       repeat = builtins.readFile ./config/fish/completions/repeat.fish;
     };
 

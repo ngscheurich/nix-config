@@ -118,8 +118,6 @@ in
         d = "diff";
         dl = "log -p --ext-diff";
         ds = "show --ext-diff";
-        fu = "!~/.local/share/grimoire/git_fuckup.sh";
-        prov = "!~/.local/share/grimoire/git_provenance.sh";
         pub = "push --set-upstream origin HEAD";
         rb = "rebase";
         rba = "rebase --abort";
