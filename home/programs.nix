@@ -90,10 +90,7 @@
 
   programs.vim = {
     enable = true;
-    # The module always appends vim-sensible to this list, and lists merge, so
-    # a plain `[ ]` would still load it. mkForce replaces the list instead.
-    # vim-sensible changes defaults (incsearch, wildmenu, and others) that
-    # this config doesn't ask for.
+    # The module always appends vim-sensible to this list; mkForce replaces it.
     plugins = lib.mkForce [ ];
     settings = {
       expandtab = true;

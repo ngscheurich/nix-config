@@ -1,8 +1,11 @@
 # Standalone config files: dotfiles that aren't owned by a program module
-{ pkgs, ... }:
+{ config, lib, pkgs, ... }:
 let
   toml = pkgs.formats.toml { };
   yaml = pkgs.formats.yaml { };
+
+  linkFromRepo =
+    path: config.lib.file.mkOutOfStoreSymlink "/etc/nix-darwin/home/config/${path}";
 in
 {
   editorconfig = {
@@ -21,8 +24,11 @@ in
   # load it as instructions
   home.file."AGENTS.md".source = ./config/global-agents.md;
 
-  # Config files for tools without a Home Manager module
   xdg.configFile = {
+    karabiner.source = lib.mkIf pkgs.stdenv.isDarwin (linkFromRepo "karabiner");
+    nvim.source = linkFromRepo "nvim";
+
+    # Generated, for tools without a Home Manager module
     "barista/config.toml".source = toml.generate "barista-config.toml" {
       icon = "󰅶 ";
     };
