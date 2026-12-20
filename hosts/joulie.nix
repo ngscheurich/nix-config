@@ -2,9 +2,8 @@
 {
   system.primaryUser = "nscheurich";
 
-  # nix-darwin only sets the login shell of users it manages, and it matches
-  # them by uid: check this one with `id -u`. With a wrong uid, activation
-  # warns and leaves the account alone.
+  # nix-darwin only sets the login shell of users it manages,
+  # and it matches them by uid
   users.knownUsers = [ "nscheurich" ];
   users.users.nscheurich = {
     uid = 501;
@@ -18,7 +17,7 @@
 
   homebrew = {
     casks = ["microsoft-office"];
-  #   masApps = { "Transporter" = 1450874784; };
+    masApps = { "Transporter" = 1450874784; };
   };
 
   home-manager.users.nscheurich = { pkgs, ... }: {
