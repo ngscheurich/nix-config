@@ -29,6 +29,8 @@ in
     { app = "/System/Applications/Messages.app"; }
     { app = "/System/Applications/Music.app"; }
     { app = "/Applications/Logic Pro.app"; }
+    { app = "/Applications/Tailscale.app"; }
+    { app = "/Applications/1Password.app"; }
     { app = "/System/Applications/App Store.app"; }
     { app = "/System/Applications/System Settings.app"; }
   ];
