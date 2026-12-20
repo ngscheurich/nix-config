@@ -37,8 +37,10 @@ in
     casks = [
       "affinity"
       "blender"
+      "ente-auth"
       "epic-games"
       "godot"
+      "little-snitch"
       "magicavoxel"
       "obs"
       "playdate-simulator"
@@ -47,6 +49,7 @@ in
     masApps = {
       "Keynote" = 361285480;
       "Logic Pro" = 634148309;
+      "Nitro Photo" = 1591292532;
       "Numbers" = 361304891;
       "Pages" = 361309726;
     };
