@@ -116,26 +116,21 @@
       bottom
       htop
       tio
+    ])
 
-      # GUI
+    # GUI apps on macOS come from Homebrew (darwin/homebrew.nix) so they can
+    # update themselves
+    (lib.mkIf (!pkgs.stdenv.isDarwin) (with pkgs; [
       livebook
       obsidian
       postman
-    ])
+    ]))
 
     (lib.mkIf pkgs.stdenv.isDarwin (with pkgs; [
       # CLI
       dockutil
       mas
       pngpaste
-
-      # GUI
-      appcleaner
-      homerow
-      keycastr
-      linearmouse
-      raycast
-      utm
     ]))
   ];
 }

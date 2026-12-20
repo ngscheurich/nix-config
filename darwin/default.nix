@@ -14,7 +14,6 @@
 
   programs = {
     _1password.enable = true;
-    _1password-gui.enable = true;
     fish.enable = true;
     zsh.enable = true;
   };

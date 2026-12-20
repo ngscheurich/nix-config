@@ -53,9 +53,11 @@
 
   programs.ghostty = {
     enable = true;
-    # ghostty-bin is the prebuilt macOS app; nixpkgs only builds ghostty from
-    # source on Linux
-    package = if pkgs.stdenv.isDarwin then pkgs.ghostty-bin else pkgs.ghostty;
+    # On macOS the app comes from Homebrew so it can update itself; only the
+    # config is managed here
+    package = if pkgs.stdenv.isDarwin then null else pkgs.ghostty;
+    # Bat's Ghostty syntax ships with the package, so it needs one
+    installBatSyntax = !pkgs.stdenv.isDarwin;
     settings = {
       adjust-cell-height = "20%";
       config-file = "?~/.local/share/barista/ghostty";
@@ -138,6 +140,8 @@
   # can still save changes; settings set here win on the next switch
   programs.zed-editor = {
     enable = true;
+    # On macOS the app comes from Homebrew so it can update itself
+    package = lib.mkIf pkgs.stdenv.isDarwin null;
 
     userSettings = {
       buffer_font_size = 13;

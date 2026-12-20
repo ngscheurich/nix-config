@@ -1,7 +1,4 @@
-{ config, pkgs, ... }:
-let
-  nixApps = "/Users/${config.system.primaryUser}/Applications/Home Manager Apps";
-in
+{ pkgs, ... }:
 {
   system.primaryUser = "nick";
 
@@ -19,11 +16,11 @@ in
   nixpkgs.hostPlatform = "aarch64-darwin";
 
   system.defaults.dock.persistent-apps = [
-    { app = "${nixApps}/Ghostty.app"; }
+    { app = "/Applications/Ghostty.app"; }
     { app = "/Applications/Rex.app"; }
     { app = "/Applications/Zen.app"; }
-    { app = "${nixApps}/Zed.app"; }
-    { app = "${nixApps}/Obsidian.app"; }
+    { app = "/Applications/Zed.app"; }
+    { app = "/Applications/Obsidian.app"; }
     { app = "/System/Applications/Notes.app"; }
     { app = "/Applications/Fantastical.app"; }
     { app = "/System/Applications/Messages.app"; }
