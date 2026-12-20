@@ -1,4 +1,7 @@
-{ pkgs, ... }:
+{ config, pkgs, ... }:
+let
+  nixApps = "/Users/${config.system.primaryUser}/Applications/Home Manager Apps";
+in
 {
   system.primaryUser = "nick";
 
@@ -14,6 +17,21 @@
 
   networking.hostName = "weatherwax";
   nixpkgs.hostPlatform = "aarch64-darwin";
+
+  system.defaults.dock.persistent-apps = [
+    { app = "${nixApps}/Ghostty.app"; }
+    { app = "/Applications/Rex.app"}
+    { app = "/Applications/Zen.app"; }
+    { app = "${nixApps}/Zed.app"; }
+    { app = "${nixApps}/Obsidian.app"; }
+    { app = "/System/Applications/Notes.app"; }
+    { app = "/Applications/Fantastical.app"; }
+    { app = "/System/Applications/Messages.app"; }
+    { app = "/System/Applications/Music.app"; }
+    { app = "/Applications/Logic Pro.app"; }
+    { app = "/System/Applications/App Store.app"; }
+    { app = "/System/Applications/System Settings.app"; }
+  ];
 
   homebrew = {
     casks = [
