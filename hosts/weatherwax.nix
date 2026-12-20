@@ -47,10 +47,13 @@
     ];
     masApps = {
       "Keynote" = 361285480;
+      "Klack" = 6446206067;
       "Logic Pro" = 634148309;
       "Nitro Photo" = 1591292532;
+      "Noir" = 1592917505;
       "Numbers" = 361304891;
       "Pages" = 361309726;
+      "iA Writer" = 775737590;
     };
   };
 
