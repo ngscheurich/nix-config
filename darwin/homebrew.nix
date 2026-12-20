@@ -20,6 +20,7 @@
       "rex-app"
       "slack"
       "spokenly"
+      "tailscale-app"
       "zen"
     ];
 
