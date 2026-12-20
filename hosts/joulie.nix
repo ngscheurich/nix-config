@@ -20,7 +20,7 @@ in
 
   system.defaults.dock.persistent-apps = [
     { app = "${nixApps}/Ghostty.app"; }
-    { app = "/Applications/Rex.app"}
+    { app = "/Applications/Rex.app"; }
     { app = "/Applications/Zen.app"; }
     { app = "${nixApps}/Zed.app"; }
     { app = "${nixApps}/Obsidian.app"; }
