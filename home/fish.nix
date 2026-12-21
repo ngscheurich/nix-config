@@ -125,11 +125,6 @@
       n = "nvim";
       ns = "nvim -S";
       serve = "python -m http.server";
-      sp = "spirit";
-      spa = "spirit agent";
-      spb = "spirit brief";
-      sps = "spirit server";
-      spw = "spirit workspace";
       vimdiff = "nvim -d";
       weather = "curl wttr.in";
       zj = "zellij";
