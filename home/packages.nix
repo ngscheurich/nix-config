@@ -57,8 +57,11 @@
       # Formatters and linters
       eslint_d
       fnlfmt
+      kulala-fmt
+      nixfmt
       pgformatter
       prettier
+      ruff
       shellcheck
       shfmt
       sleek
@@ -76,6 +79,7 @@
 
       # Language servers
       bash-language-server
+      beam29Packages.expert
       fish-lsp
       gopls
       just-lsp
