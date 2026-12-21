@@ -10,6 +10,7 @@ set -euo pipefail
 version="1.0.0"
 gum_version="2.0.1"
 repo_url="https://github.com/ngscheurich/nix-config.git"
+repo_ssh_url="git@github.com:ngscheurich/nix-config.git"
 repo_raw_url="https://raw.githubusercontent.com/ngscheurich/nix-config/main"
 config_dir="/etc/nix-darwin"
 default_host="joulie"
@@ -253,6 +254,9 @@ clone_config() {
     sudo chown "$(id -u):$(id -g)" "$config_dir"
     # git refuses to clone into a directory that isn't empty
     git clone "$repo_url" "$config_dir"
+    # Cloned over HTTPS because a new machine has no SSH key yet, but use SSH
+    # from here on
+    git -C "$config_dir" remote set-url origin "$repo_ssh_url"
   fi
 }
 
