@@ -145,15 +145,10 @@
 
     userSettings = {
       buffer_font_fallbacks = [ "Symbols Nerd Font Mono" ];
-      buffer_font_family = "Lilex";
       buffer_font_size = 13;
       git.inline_blame = {
         enabled = false;
         show_commit_summary = true;
-      };
-      terminal = {
-        font_fallbacks = [ "Symbols Nerd Font Mono" ];
-        font_family = "Lilex";
       };
       ui_font_size = 15;
       vim_mode = true;
