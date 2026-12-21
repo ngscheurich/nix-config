@@ -15,6 +15,8 @@
           git branch --all \
             | grep -v HEAD \
             | string trim \
+            | string replace --regex '^([*+] |remotes/[^/]+/)' "" \
+            | awk '!seen[$0]++' \
             | fzf \
             | read -l result
           and git checkout "$result"
@@ -64,13 +66,7 @@
       zjp = {
         description = "Attach to or create a zellij session named after the current directory";
         body = ''
-          set -l session_name (basename (pwd))
-
-          if zellij list-sessions | grep -q "^$session_name"
-            zellij attach $session_name
-          else
-            zellij --session $session_name
-          end
+          zellij attach --create (basename (pwd))
         '';
       };
     };

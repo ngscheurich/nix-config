@@ -123,7 +123,7 @@ in
         rba = "rebase --abort";
         rbc = "rebase --continue";
         st = "status";
-        unstage = "reset --soft HEAD^";
+        unstage = "restore --staged";
       };
       commit.verbose = true;
       core = {
