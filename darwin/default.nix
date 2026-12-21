@@ -29,6 +29,7 @@
         hash = "sha256-yUa/Ai8iiVeZ62m8xfIxjtQInk40uQBU39eO1TFnKOA=";
       };
     }))
+    pkgs.nerd-fonts.symbols-only
   ];
 
   programs = {
