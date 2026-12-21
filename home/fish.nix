@@ -29,7 +29,7 @@
       fkill = {
         description = "Fuzzy-find and kill a process";
         body = ''
-          set -l signal 9
+          set -l signal 15
           set -q argv[1]; and set signal $argv[1]
           set -l pids (ps -ef | sed 1d | fzf -m | awk '{print $2}')
           test -n "$pids"; and kill -$signal $pids
