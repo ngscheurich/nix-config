@@ -34,9 +34,15 @@
   ];
 
   homebrew = {
+    # Kept in Homebrew because its existing databases live there
+    brews = [
+      "libpq"
+      "postgresql@18"
+    ];
     casks = [
       "affinity"
       "blender"
+      "discord"
       "ente-auth"
       "epic-games"
       "godot"
