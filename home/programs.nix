@@ -143,6 +143,11 @@
     # On macOS the app comes from Homebrew so it can update itself
     package = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin null;
 
+    extensions = [
+      "elixir"
+      "nix"
+    ];
+
     userSettings = {
       buffer_font_fallbacks = [ "Symbols Nerd Font Mono" ];
       buffer_font_size = 13;
@@ -150,6 +155,20 @@
         enabled = false;
         show_commit_summary = true;
       };
+      languages =
+        lib.genAttrs [ "Elixir" "EEx" "HEEx" ] (_: {
+          language_servers = [
+            "expert"
+            "!elixir-ls"
+            "..."
+          ];
+        })
+        // {
+          Nix = {
+            formatter.external.command = "nixfmt";
+            language_servers = [ "nixd" ];
+          };
+        };
       ui_font_size = 15;
       vim_mode = true;
     };
