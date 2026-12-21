@@ -8,6 +8,13 @@
   system.stateVersion = 7;
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
+  # Weekly: drop generations older than 60 days, then deduplicate the store
+  nix.gc = {
+    automatic = true;
+    options = "--delete-older-than 60d";
+  };
+  nix.optimise.automatic = true;
+
   nixpkgs.config.allowUnfree = true;
 
   environment.systemPackages = with pkgs; [ vim git ];
