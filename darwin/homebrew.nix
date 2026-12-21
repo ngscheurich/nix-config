@@ -34,7 +34,6 @@
       "raycast"
       "rex-app"
       "slack"
-      "spokenly"
       "tailscale-app"
       "utm"
       "zed"
