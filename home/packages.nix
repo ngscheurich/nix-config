@@ -84,6 +84,7 @@
       gopls
       just-lsp
       lua-language-server
+      nixd
       pyright
       typescript-language-server
       vscode-json-languageserver

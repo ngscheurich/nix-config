@@ -3,11 +3,11 @@
 -- ┠──────────────────────────────────────────────────┴────────────────────────┤
 -- ┃  Asynchronous linter                                                     │
 -- ┖───────────────────────────────────────────────────────────────────────────┘
-Config.on_filetype("sh,sql", function()
+-- Shell scripts are linted by bashls, which runs ShellCheck itself
+Config.on_filetype("sql", function()
   vim.pack.add({ "https://github.com/mfussenegger/nvim-lint" })
 
   require("lint").linters_by_ft = {
-    sh = { "shellcheck" },
     sql = { "sqlfluff" },
   }
 
