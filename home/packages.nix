@@ -17,7 +17,6 @@
 
       # Development tools
       exercism
-      gcc
       gomplate
       just
       tokei
