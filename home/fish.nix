@@ -56,12 +56,12 @@
       };
 
       # Uses macOS `open`
-      mdv = lib.mkIf pkgs.stdenv.isDarwin {
+      mdv = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {
         description = "Preview Markdown file on mdview.io";
         body = ''open "https://mdview.io/#mvd=zip:"(zip -q -j - $argv[1] | base64)'';
       };
 
-      tailscale = lib.mkIf pkgs.stdenv.isDarwin "/Applications/Tailscale.app/Contents/MacOS/Tailscale $argv";
+      tailscale = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin "/Applications/Tailscale.app/Contents/MacOS/Tailscale $argv";
 
       zjp = {
         description = "Attach to or create a zellij session named after the current directory";

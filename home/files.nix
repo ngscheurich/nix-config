@@ -25,7 +25,7 @@ in
   home.file."AGENTS.md".source = ./config/global-agents.md;
 
   xdg.configFile = {
-    karabiner = lib.mkIf pkgs.stdenv.isDarwin { source = linkFromRepo "karabiner"; };
+    karabiner = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin { source = linkFromRepo "karabiner"; };
     nvim.source = linkFromRepo "nvim";
 
     # Generated, for tools without a Home Manager module

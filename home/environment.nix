@@ -13,7 +13,7 @@ in
       KERL_CONFIGURE_OPTIONS = "--without-javac";
     }
 
-    (lib.mkIf pkgs.stdenv.isDarwin {
+    (lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {
       BASH_SILENCE_DEPRECATION_WARNING = "1";
       BROWSER = "open";
       DEVDIR = "${home}/Developer";
@@ -26,7 +26,7 @@ in
   home.sessionPath =
     # bob's default folder for its nvim launcher on macOS. With an nvim-bin
     # folder already on PATH, bob leaves shell config alone.
-    lib.optionals pkgs.stdenv.isDarwin [ "${home}/Library/Application Support/bob/nvim-bin" ]
+    lib.optionals pkgs.stdenv.hostPlatform.isDarwin [ "${home}/Library/Application Support/bob/nvim-bin" ]
     ++ [
       "${home}/.local/bin"
       "${home}/go/bin"

@@ -126,13 +126,13 @@
 
     # GUI apps on macOS come from Homebrew (darwin/homebrew.nix) so they can
     # update themselves
-    (lib.mkIf (!pkgs.stdenv.isDarwin) (with pkgs; [
+    (lib.mkIf (!pkgs.stdenv.hostPlatform.isDarwin) (with pkgs; [
       livebook
       obsidian
       postman
     ]))
 
-    (lib.mkIf pkgs.stdenv.isDarwin (with pkgs; [
+    (lib.mkIf pkgs.stdenv.hostPlatform.isDarwin (with pkgs; [
       # CLI
       dockutil
       mas

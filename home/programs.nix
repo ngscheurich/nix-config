@@ -55,9 +55,9 @@
     enable = true;
     # On macOS the app comes from Homebrew so it can update itself; only the
     # config is managed here
-    package = if pkgs.stdenv.isDarwin then null else pkgs.ghostty;
+    package = if pkgs.stdenv.hostPlatform.isDarwin then null else pkgs.ghostty;
     # Bat's Ghostty syntax ships with the package, so it needs one
-    installBatSyntax = !pkgs.stdenv.isDarwin;
+    installBatSyntax = !pkgs.stdenv.hostPlatform.isDarwin;
     settings = {
       adjust-cell-height = "20%";
       config-file = "?~/.local/share/barista/ghostty";
@@ -65,7 +65,7 @@
       font-size = 12;
       font-synthetic-style = "no-bold,no-italic";
       keybind = "global:opt+backquote=toggle_quick_terminal";
-      macos-option-as-alt = lib.mkIf pkgs.stdenv.isDarwin true;
+      macos-option-as-alt = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin true;
       window-padding-x = 12;
       window-padding-y = 12;
     };
@@ -82,7 +82,7 @@
 
   programs.nh = {
     enable = true;
-    darwinFlake = lib.mkIf pkgs.stdenv.isDarwin "/etc/nix-darwin";
+    darwinFlake = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin "/etc/nix-darwin";
   };
 
   programs.posting = {
@@ -141,7 +141,7 @@
   programs.zed-editor = {
     enable = true;
     # On macOS the app comes from Homebrew so it can update itself
-    package = lib.mkIf pkgs.stdenv.isDarwin null;
+    package = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin null;
 
     userSettings = {
       buffer_font_size = 13;
