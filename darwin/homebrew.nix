@@ -7,6 +7,9 @@
     # Sets HOMEBREW_NO_AUTO_UPDATE
     global.autoUpdate = false;
 
+    # Uninstall anything from Homebrew that isn't declared in this config
+    onActivation.cleanup = "uninstall";
+
     # Every macOS GUI app comes from here rather than Nix, so the apps can
     # update themselves
     casks = [
