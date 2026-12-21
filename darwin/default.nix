@@ -12,6 +12,18 @@
 
   environment.systemPackages = with pkgs; [ vim git ];
 
+  fonts.packages = [
+    # Lilex 2.630 is newer than the 2.700 in nixpkgs, despite the number. Drop
+    # the override once nixpkgs has a later release.
+    (pkgs.lilex.overrideAttrs (finalAttrs: _: {
+      version = "2.630";
+      src = pkgs.fetchurl {
+        url = "https://github.com/mishamyrt/Lilex/releases/download/${finalAttrs.version}/Lilex.zip";
+        hash = "sha256-yUa/Ai8iiVeZ62m8xfIxjtQInk40uQBU39eO1TFnKOA=";
+      };
+    }))
+  ];
+
   programs = {
     _1password.enable = true;
     fish.enable = true;
