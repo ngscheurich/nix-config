@@ -7,8 +7,9 @@
     # Sets HOMEBREW_NO_AUTO_UPDATE
     global.autoUpdate = false;
 
-    # Uninstall anything from Homebrew that isn't declared in this config
-    onActivation.cleanup = "uninstall";
+    # TODO: Change to "uninstall" once the Nix versions of the tools that came
+    # from Homebrew are confirmed to work on both hosts
+    onActivation.cleanup = "none";
 
     # Every macOS GUI app comes from here rather than Nix, so the apps can
     # update themselves
