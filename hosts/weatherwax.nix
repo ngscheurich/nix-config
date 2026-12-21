@@ -23,8 +23,9 @@
     { app = "/Applications/Zed.app"; }
     { app = "/Applications/Obsidian.app"; }
     { app = "/System/Applications/Notes.app"; }
-    { app = "/Applications/Fantastical.app"; }
+    { app = "/System/Applications/Mail.app"; }
     { app = "/System/Applications/Messages.app"; }
+    { app = "/Applications/Fantastical.app"; }
     { app = "/System/Applications/Music.app"; }
     { app = "/Applications/Logic Pro.app"; }
     { app = "/Applications/Tailscale.app"; }
