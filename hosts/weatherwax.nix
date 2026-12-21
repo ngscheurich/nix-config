@@ -13,6 +13,7 @@
   environment.shells = [ pkgs.fish ];
 
   networking.hostName = "weatherwax";
+  networking.applicationFirewall.enable = true;
   nixpkgs.hostPlatform = "aarch64-darwin";
 
   system.defaults.dock.persistent-apps = [
