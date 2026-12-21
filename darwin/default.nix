@@ -30,6 +30,12 @@
     zsh.enable = true;
   };
 
+  security.pam.services.sudo_local = {
+    touchIdAuth = true;
+    # Makes Touch ID work inside Zellij
+    reattach = true;
+  };
+
   home-manager.useGlobalPkgs = true;
   home-manager.useUserPackages = true;
   # Rename files in the way of Home Manager to <name>.backup rather than
