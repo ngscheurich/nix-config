@@ -34,12 +34,14 @@
   ];
 
   homebrew = {
-    casks = ["microsoft-office"];
-    masApps = { "Transporter" = 1450874784; };
+    casks = [ "microsoft-office" ];
+    masApps = {
+      "Transporter" = 1450874784;
+    };
   };
 
   home-manager.users.nscheurich = { pkgs, ... }: {
-    imports = [../home];
+    imports = [ ../home ];
 
     home.packages = with pkgs; [
       cmake

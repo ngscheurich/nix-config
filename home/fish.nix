@@ -97,8 +97,14 @@
     ];
 
     plugins = [
-      { name = "bang-bang"; inherit (pkgs.fishPlugins.bang-bang) src; }
-      { name = "pisces"; inherit (pkgs.fishPlugins.pisces) src; }
+      {
+        name = "bang-bang";
+        inherit (pkgs.fishPlugins.bang-bang) src;
+      }
+      {
+        name = "pisces";
+        inherit (pkgs.fishPlugins.pisces) src;
+      }
     ];
 
     shellAbbrs = {

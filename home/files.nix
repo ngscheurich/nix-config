@@ -1,11 +1,15 @@
 # Standalone config files: dotfiles that aren't owned by a program module
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 let
   toml = pkgs.formats.toml { };
   yaml = pkgs.formats.yaml { };
 
-  linkFromRepo =
-    path: config.lib.file.mkOutOfStoreSymlink "/etc/nix-darwin/home/config/${path}";
+  linkFromRepo = path: config.lib.file.mkOutOfStoreSymlink "/etc/nix-darwin/home/config/${path}";
 in
 {
   editorconfig = {

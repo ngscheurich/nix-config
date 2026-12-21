@@ -50,29 +50,75 @@
         format = "[$symbol$context]($style)";
         symbol = " ";
       };
-      bun = { symbol = " "; };
-      deno = { symbol = "󱍢 "; };
-      elixir = { symbol = " "; };
-      elm = { symbol = " "; };
-      erlang = { symbol = " "; };
-      fennel = { symbol = " "; };
-      gleam = { symbol = "󰦥 "; };
-      golang = { symbol = " "; };
-      hostname = { ssh_symbol = " "; };
-      haxe = { symbol = " "; };
-      kotlin = { symbol = " "; };
-      lua = { symbol = " "; };
-      nodejs = { symbol = " "; };
-      ocaml = { symbol = " "; };
-      perl = { symbol = " "; };
-      php = { symbol = " "; };
-      purescript = { symbol = " "; };
-      python = { symbol = " "; };
-      ruby = { symbol = " "; };
-      rust = { symbol = " "; };
-      typst = { symbol = " "; };
-      swift = { symbol = " "; };
-      zig = { symbol = " "; };
+      bun = {
+        symbol = " ";
+      };
+      deno = {
+        symbol = "󱍢 ";
+      };
+      elixir = {
+        symbol = " ";
+      };
+      elm = {
+        symbol = " ";
+      };
+      erlang = {
+        symbol = " ";
+      };
+      fennel = {
+        symbol = " ";
+      };
+      gleam = {
+        symbol = "󰦥 ";
+      };
+      golang = {
+        symbol = " ";
+      };
+      hostname = {
+        ssh_symbol = " ";
+      };
+      haxe = {
+        symbol = " ";
+      };
+      kotlin = {
+        symbol = " ";
+      };
+      lua = {
+        symbol = " ";
+      };
+      nodejs = {
+        symbol = " ";
+      };
+      ocaml = {
+        symbol = " ";
+      };
+      perl = {
+        symbol = " ";
+      };
+      php = {
+        symbol = " ";
+      };
+      purescript = {
+        symbol = " ";
+      };
+      python = {
+        symbol = " ";
+      };
+      ruby = {
+        symbol = " ";
+      };
+      rust = {
+        symbol = " ";
+      };
+      typst = {
+        symbol = " ";
+      };
+      swift = {
+        symbol = " ";
+      };
+      zig = {
+        symbol = " ";
+      };
     };
   };
 }

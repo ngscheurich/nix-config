@@ -60,6 +60,6 @@
   };
 
   home-manager.users.nick = { pkgs, ... }: {
-    imports = [../home];
+    imports = [ ../home ];
   };
 }

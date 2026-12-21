@@ -1,4 +1,9 @@
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 {
   programs.atuin = {
     enable = true;
@@ -173,7 +178,7 @@
       vim_mode = true;
     };
 
-    userKeymaps = [];
+    userKeymaps = [ ];
   };
 
   programs.zellij = {

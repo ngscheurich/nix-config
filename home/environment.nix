@@ -1,4 +1,9 @@
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 let
   home = config.home.homeDirectory;
 in
@@ -26,7 +31,9 @@ in
   home.sessionPath =
     # bob's default folder for its nvim launcher on macOS. With an nvim-bin
     # folder already on PATH, bob leaves shell config alone.
-    lib.optionals pkgs.stdenv.hostPlatform.isDarwin [ "${home}/Library/Application Support/bob/nvim-bin" ]
+    lib.optionals pkgs.stdenv.hostPlatform.isDarwin [
+      "${home}/Library/Application Support/bob/nvim-bin"
+    ]
     ++ [
       "${home}/.local/bin"
       "${home}/go/bin"
